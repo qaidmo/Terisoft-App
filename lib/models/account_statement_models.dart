@@ -327,8 +327,8 @@ StatementProcessingResult isolateProcessAccountStatement(StatementProcessingPara
         .toList();
 
     double newOpeningBalance = res.openingBalance;
-    final reqStart = params.fromDate;
-    final reqEnd = params.toDate.add(const Duration(days: 1)).subtract(const Duration(seconds: 1));
+    final reqStart = DateTime(params.fromDate.year, params.fromDate.month, params.fromDate.day);
+    final reqEnd = DateTime(params.toDate.year, params.toDate.month, params.toDate.day, 23, 59, 59);
 
     final List<StatementTransaction> slicedTransactions = [];
 

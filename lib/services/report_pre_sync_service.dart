@@ -622,7 +622,6 @@ class ReportPreSyncService extends GetxController {
           final String txType = m['type']?.toString() ?? '';
           // عدم تخزين سطر "رصيد مرحل" المولّد من السيرفر داخل جدول الحركات لتفادي مضاعفة الرصيد الافتتاحي أوفلاين
           if (txType == 'رصيد مرحل') continue;
-
           final displayDate = m['date']?.toString() ?? '';
           batch.insert('offline_ledger_entries', {
             'report_scope': 'AccountStatement',

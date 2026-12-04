@@ -308,6 +308,10 @@ class AccountBalancesController extends GetxController {
             }
             _lastLoadedRawJson = preSynced.rawJson;
             await _processRawJsonWithIsolate(preSynced.rawJson);
+            AppSnackbar.showCustomSnackbar(
+              'تنبيه (وضع الأوفلاين)',
+              'الأرصدة المعروضة تمثل إجمالي السنة المالية ($year) لعدم توفر بيانات مفلترة للفترة المحددة محلياً.',
+            );
           } else {
             AppSnackbar.showCustomSnackbar(
               'خطأ',
