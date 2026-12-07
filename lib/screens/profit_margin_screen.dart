@@ -2,6 +2,7 @@
 // شاشة تقرير هامش الربح — مستقلة تماماً
 
 import 'package:flutter/material.dart';
+import 'package:untitled4/widgets/smart_date_picker_dialog.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'controllers/profit_margin_controller.dart';
@@ -667,11 +668,12 @@ class _ProfitMarginScreenState extends State<ProfitMarginScreen> {
     final DateFormat displayFormat = DateFormat('yyyy-MM-dd');
     return InkWell(
       onTap: () async {
-        final DateTime? picked = await showDatePicker(
+        final DateTime? picked = await showSmartDatePicker(
           context: context,
           initialDate: date.value,
-          firstDate: DateTime(2018),
+          firstDate: DateTime(2000),
           lastDate: DateTime(2100),
+          helpText: label,
         );
         if (picked != null) date.value = picked;
       },

@@ -1,6 +1,7 @@
 // lib/screens/inventory_count_screen.dart
 
 import 'package:flutter/material.dart';
+import 'package:untitled4/widgets/smart_date_picker_dialog.dart';
 import 'package:mobile_scanner/mobile_scanner.dart'; // ✅ إضافة المكتبة
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:get/get.dart';
@@ -54,7 +55,7 @@ class _InventoryCountScreenState extends State<InventoryCountScreen> {
 
   // دالة لاختيار التاريخ
   Future<void> _pickDate(BuildContext context, Rx<DateTime> dateObs) async {
-    final DateTime? picked = await showDatePicker(
+    final DateTime? picked = await showSmartDatePicker(
       context: context,
       initialDate: dateObs.value,
       firstDate: DateTime(2000),

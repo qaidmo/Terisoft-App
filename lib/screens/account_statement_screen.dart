@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:untitled4/widgets/smart_date_picker_dialog.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:untitled4/models/sun_account_model.dart';
@@ -253,7 +254,13 @@ class AccountStatementScreen extends StatelessWidget {
   Widget _buildDateField(BuildContext context, String label, DateTime initialDate, Function(DateTime) onDateChanged) {
     return InkWell(
       onTap: () async {
-        final DateTime? picked = await showDatePicker(context: context, initialDate: initialDate, firstDate: DateTime(2000), lastDate: DateTime(2101));
+        final DateTime? picked = await showSmartDatePicker(
+          context: context,
+          initialDate: initialDate,
+          firstDate: DateTime(2000),
+          lastDate: DateTime(2101),
+          helpText: label,
+        );
         if (picked != null && picked != initialDate) onDateChanged(picked);
       },
       child: InputDecorator(

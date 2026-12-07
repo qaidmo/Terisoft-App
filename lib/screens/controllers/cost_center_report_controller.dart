@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:untitled4/widgets/smart_date_picker_dialog.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:untitled4/admin/controllers/invoice_templates_controller.dart';
@@ -65,21 +66,23 @@ class CostCenterReportController extends GetxController {
   }
 
   Future<void> selectStartDate(BuildContext context) async {
-    final DateTime? picked = await showDatePicker(
+    final DateTime? picked = await showSmartDatePicker(
       context: context,
       initialDate: startDate.value ?? DateTime.now(),
-      firstDate: DateTime(2020),
-      lastDate: endDate.value ?? DateTime(2030),
+      firstDate: DateTime(2000),
+      lastDate: endDate.value ?? DateTime(2100),
+      helpText: 'من تاريخ',
     );
     if (picked != null) startDate.value = picked;
   }
 
   Future<void> selectEndDate(BuildContext context) async {
-    final DateTime? picked = await showDatePicker(
+    final DateTime? picked = await showSmartDatePicker(
       context: context,
       initialDate: endDate.value ?? DateTime.now(),
-      firstDate: startDate.value ?? DateTime(2020),
-      lastDate: DateTime(2030),
+      firstDate: startDate.value ?? DateTime(2000),
+      lastDate: DateTime(2100),
+      helpText: 'إلى تاريخ',
     );
     if (picked != null) {
       endDate.value =

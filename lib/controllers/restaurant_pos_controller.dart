@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:untitled4/widgets/smart_date_picker_dialog.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:printing/printing.dart';
@@ -297,11 +298,12 @@ class RestaurantPosController extends GetxController {
     DateTime initialDate = transactionDate.value;
     if (initialDate.isBefore(firstDate)) initialDate = firstDate;
     if (initialDate.isAfter(lastDate)) initialDate = lastDate;
-    final DateTime? picked = await showDatePicker(
+    final DateTime? picked = await showSmartDatePicker(
       context: context,
       initialDate: initialDate,
       firstDate: firstDate,
       lastDate: lastDate,
+      helpText: 'تاريخ الفاتورة',
       locale: const Locale('ar', 'SA'),
     );
     if (picked != null && picked != transactionDate.value) {

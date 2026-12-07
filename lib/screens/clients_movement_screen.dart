@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:untitled4/widgets/smart_date_picker_dialog.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:untitled4/models/sun_currency.dart'; // <-- تم الإضافة
@@ -393,11 +394,12 @@ class ClientsMovementScreen extends StatelessWidget {
     final DateFormat displayFormat = DateFormat('yyyy-MM-dd');
     return InkWell(
       onTap: () async {
-        final DateTime? picked = await showDatePicker(
+        final DateTime? picked = await showSmartDatePicker(
           context: context,
           initialDate: date.value,
-          firstDate: DateTime(2020),
+          firstDate: DateTime(2000),
           lastDate: DateTime(2100),
+          helpText: label,
         );
         if (picked != null) date.value = picked;
       },

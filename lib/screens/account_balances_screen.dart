@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:untitled4/widgets/smart_date_picker_dialog.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import '../models/account_balances_models.dart';
@@ -136,11 +137,12 @@ class AccountBalancesScreen extends StatelessWidget {
       DateTime initialDate, Function(DateTime) onDateChanged) {
     return InkWell(
       onTap: () async {
-        final picked = await showDatePicker(
+        final picked = await showSmartDatePicker(
           context: context,
           initialDate: initialDate,
           firstDate: DateTime(2000),
           lastDate: DateTime(2100),
+          helpText: label,
         );
         if (picked != null) onDateChanged(picked);
       },
