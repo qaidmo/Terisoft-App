@@ -2,7 +2,6 @@
 // تقرير حركة المبيعات الجديد - شاشة مستقلة تماماً مع 9 أعمدة ديناميكية
 
 import 'package:flutter/material.dart';
-import '../widgets/editable_date_field.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:data_table_2/data_table_2.dart';
@@ -669,14 +668,30 @@ class SalesMovementNewScreen extends StatelessWidget {
 
   Widget _buildDatePicker(
       BuildContext context, String label, Rx<DateTime> date) {
-    return Obx(() => EditableDateField(
-          label: label,
+    final DateFormat displayFormat = DateFormat('yyyy-MM-dd');
+    return InkWell(
+      onTap: () async {
+        final DateTime? picked = await showDatePicker(
+          context: context,
           initialDate: date.value,
-          onDateChanged: (picked) => date.value = picked,
           firstDate: DateTime(2018),
           lastDate: DateTime(2100),
-          contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-        ));
+        );
+        if (picked != null) date.value = picked;
+      },
+      child: InputDecorator(
+        decoration: InputDecoration(
+          labelText: label,
+          labelStyle: const TextStyle(fontSize: 13),
+          border: const OutlineInputBorder(),
+          contentPadding:
+              const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+          suffixIcon: const Icon(Icons.calendar_month, size: 18),
+        ),
+        child: Obx(() => Text(displayFormat.format(date.value),
+            style: const TextStyle(fontSize: 14))),
+      ),
+    );
   }
 
   String _formatDate(String dateStr) {

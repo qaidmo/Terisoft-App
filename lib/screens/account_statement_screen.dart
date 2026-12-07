@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../widgets/editable_date_field.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:untitled4/models/sun_account_model.dart';
@@ -252,11 +251,15 @@ class AccountStatementScreen extends StatelessWidget {
   }
 
   Widget _buildDateField(BuildContext context, String label, DateTime initialDate, Function(DateTime) onDateChanged) {
-    return EditableDateField(
-      label: label,
-      initialDate: initialDate,
-      onDateChanged: onDateChanged,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+    return InkWell(
+      onTap: () async {
+        final DateTime? picked = await showDatePicker(context: context, initialDate: initialDate, firstDate: DateTime(2000), lastDate: DateTime(2101));
+        if (picked != null && picked != initialDate) onDateChanged(picked);
+      },
+      child: InputDecorator(
+        decoration: InputDecoration(labelText: label, border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)), contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16)),
+        child: Text(DateFormat('yyyy-MM-dd').format(initialDate)),
+      ),
     );
   }
 
