@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/editable_date_field.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:untitled4/models/sun_currency.dart'; // <-- تم الإضافة
@@ -390,25 +391,13 @@ class ClientsMovementScreen extends StatelessWidget {
 
   Widget _buildDatePicker(
       BuildContext context, String label, Rx<DateTime> date) {
-    final DateFormat displayFormat = DateFormat('yyyy-MM-dd');
-    return InkWell(
-      onTap: () async {
-        final DateTime? picked = await showDatePicker(
-          context: context,
+    return Obx(() => EditableDateField(
+          label: label,
           initialDate: date.value,
+          onDateChanged: (picked) => date.value = picked,
           firstDate: DateTime(2020),
           lastDate: DateTime(2100),
-        );
-        if (picked != null) date.value = picked;
-      },
-      child: InputDecorator(
-        decoration: InputDecoration(
-          labelText: label,
-          border: const OutlineInputBorder(),
-          contentPadding: const EdgeInsets.symmetric(horizontal: 10),
-        ),
-        child: Obx(() => Text(displayFormat.format(date.value))),
-      ),
-    );
+          contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        ));
   }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/editable_date_field.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:untitled4/screens/controllers/cost_center_report_controller.dart';
@@ -165,34 +166,14 @@ class CostCenterReportScreen extends StatelessWidget {
 
   Widget _buildDatePicker(
       {required BuildContext context, required String label, required Rxn<DateTime> date, required VoidCallback onTap}) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 6),
-        InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(8),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 15),
-            decoration: BoxDecoration(
-              border: Border.all(color: Colors.grey.shade400),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Icon(Icons.calendar_month_outlined, color: Colors.teal, size: 20),
-                Obx(() => Text(
-                  date.value != null ? DateFormat('yyyy-MM-dd').format(date.value!) : 'اختر تاريخ',
-                  style: const TextStyle(fontSize: 15),
-                )),
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
+    return Obx(() => EditableDateField(
+          label: label.replaceAll(':', ''),
+          initialDate: date.value ?? DateTime.now(),
+          onDateChanged: (picked) => date.value = picked,
+          firstDate: DateTime(2000),
+          lastDate: DateTime(2100),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+        ));
   }
 
   Widget _buildDetailsTable(CostCenterReportController controller) {
